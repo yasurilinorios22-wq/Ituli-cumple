@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Ituli 💙</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: linear-gradient(to right, #001f3f, #0074D9);
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-top: 30px;
+      text-shadow: 0 0 10px #00c3ff, 0 0 20px #0074D9, 0 0 30px #7FDBFF;
+      animation: shine 2s infinite alternate;
+    }
+
+    @keyframes shine {
+      from { text-shadow: 0 0 10px #00c3ff; }
+      to { text-shadow: 0 0 20px #7FDBFF, 0 0 30px #39CCCC; }
+    }
+
+    #mensaje {
+      font-size: 1.5em;
+      margin: 20px auto;
+      width: 80%;
+      min-height: 60px;
+      white-space: pre-wrap;
+    }
+
+    .flor {
+      position: absolute;
+      font-size: 2em;
+      color: #00c3ff;
+      animation: caer 8s linear infinite, girar 6s linear infinite;
+    }
+
+    @keyframes caer {
+      0% { transform: translateY(-10vh); opacity: 1; }
+      100% { transform: translateY(110vh); opacity: 0; }
+    }
+
+    @keyframes girar {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    button {
+      background: #0074D9;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 1em;
+      cursor: pointer;
+      margin: 10px;
+      box-shadow: 0 0 10px #39CCCC;
+      transition: transform 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    #secreto {
+      display: none;
+      font-size: 1.4em;
+      margin-top: 20px;
+      color: #7FDBFF;
+      min-height: 60px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <h1>✨ Para Ituli ✨</h1>
+  <div id="mensaje"></div>
+
+  <button onclick="agregarFlores()">Agregar 2 flores</button>
+  <button onclick="reorganizarFlores()">Re-distribuir flores</button>
+  <button onclick="mostrarSecreto()">🎁 Sorpresa</button>
+
+  <div id="secreto"></div>
+
+  <audio id="musica" autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-sunny.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const mensaje = "Feliz cumpleaños, Ituli 💙🎉 Que tu día brille como las estrellas y suene tan increíble como una canción de One Direction ✨";
+    let i = 0;
+    function escribirTexto() {
+      if (i < mensaje.length) {
+        document.getElementById("mensaje").textContent += mensaje.charAt(i);
+        i++;
+        setTimeout(escribirTexto, 70);
+      }
+    }
+    escribirTexto();
+
+    function crearFlor() {
+      const flor = document.createElement("div");
+      flor.className = "flor";
+      flor.textContent = "🌸";
+      flor.style.left = Math.random() * 100 + "vw";
+      flor.style.top = -10 + "vh";
+      flor.style.fontSize = (Math.random() * 1.5 + 1.5) + "em";
+      document.body.appendChild(flor);
+      setTimeout(() => flor.remove(), 8000);
+    }
+
+    setInterval(crearFlor, 1200);
+
+    function agregarFlores() {
+      crearFlor();
+      crearFlor();
+    }
+
+    function reorganizarFlores() {
+      document.querySelectorAll('.flor').forEach(flor => {
+        flor.style.left = Math.random() * 100 + "vw";
+      });
+    }
+
+    const secretoTexto = "💙 Aprecio mucho tu amistad y te deseo todo lo mejor del mundo (osea nosotros). Siempre contarás con nosotros (aunque molestemos a veces) 💙 🌸🌸🌸";
+    let k = 0;
+    function mostrarSecreto() {
+      document.getElementById('secreto').style.display = 'block';
+      document.getElementById('secreto').textContent = "";
+      k = 0;
+      escribirSecreto();
+      for (let j = 0; j < 10; j++) {
+        setTimeout(crearFlor, j * 300);
+      }
+    }
+
+    function escribirSecreto() {
+      if (k < secretoTexto.length) {
+        document.getElementById("secreto").textContent += secretoTexto.charAt(k);
+        k++;
+        setTimeout(escribirSecreto, 70);
+      }
+    }
+  </script>
+</body>
+</html>
